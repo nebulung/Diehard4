@@ -1,0 +1,5 @@
+/* GTK 4 loads this file when the system prefers dark. Without it, GTK 4
+   skips the theme and uses its own default dark style. DieHard4 is
+   always dark, so both modes share one sheet. */
+
+@import url("gtk.css");
