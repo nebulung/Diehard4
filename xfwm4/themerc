@@ -1,10 +1,10 @@
-# diehard4 xfwm theme by obscurant.
+# DieHard4 for Xfwm4, by obscurant.
 
-active_text_color=#ABADB0
+active_text_color=#A4A8AC
 button_offset=3
 button_spacing=4
 full_width_title=true
-inactive_text_color=#ABADB0
+inactive_text_color=#A4A8AC
 maximized_offset=2
 show_app_icon=false
 title_horizontal_offset=-5

@@ -1,8 +1,9 @@
-# "Diehard4" for pekwm 0.1.6
+# "DieHard4" for pekwm
 #  by cthu1hu (zomby.deviantart.com)
 #  Date: Oct 31, 2015
 
-$font = "cure-9#Left#XFT"
+# The original look used the Artwiz "cure" font: cure-9#Left#XFT
+$font = "Sans-9#Left#XFT"
 
 PDecor {
 	Decor = "Default" {
@@ -27,17 +28,17 @@ PDecor {
 				Focused           = "$font"
 			}
 			FontColor {
-				Focused = "#868A8E"
-				FocusedSelected = "#868A8E"
-				Unfocused = "#0D151D"
-				UnfocusedSelected = "#0D151D"
+				Focused = "#A4A8AC"
+				FocusedSelected = "#A4A8AC"
+				Unfocused = "#7E8488"
+				UnfocusedSelected = "#7E8488"
 
 			}
 	               Buttons {
 			Right {
 				Focused = "Image button-close-unfocused.png"
 				Unfocused = "Image button-close-unfocused.png"
-				Pressed = "button-close-pressed.png"
+				Pressed = "Image button-close-pressed.png"
 				Button = "1" { Actions = "Close" }
 				Button = "3" { Actions = "Kill" }
 			}
@@ -250,7 +251,7 @@ Menu {
     		Font = "$font"
 		Background = "Solid #0D151D"
     		Item = "Empty"
-		Text = "#868A8E" 
+		Text = "#A4A8AC" 
 		Separator = "Image menuline.png#Scaled"
                 Arrow = "Empty"
   	}
@@ -258,7 +259,7 @@ Menu {
     		Font = "$font"
                 Background = "Solid #0D151D"
     		Item = "Empty"
-		Text = "#868A8E"
+		Text = "#A4A8AC"
 		Separator = "Image menuline.png#Scaled"
                 Arrow = "Empty"
   	}
@@ -266,19 +267,19 @@ Menu {
     		Font = "$font"
     		Background = "Solid #9F440D"
 		Item = "Empty"
-    		Text = "#ABADB0"
+    		Text = "#FFFFFF"
                 Arrow = "Empty"
   	}
 }
 CmdDialog {
  	Font = "$font"
-	Texture = "Solid #0C131A"
-	Text = "#868A8E"
+	Texture = "Solid #0C1118"
+	Text = "#A4A8AC"
         Pad = "3 3 3 1"
 }
 Status {
 	Font = "$font"
 	Texture = "Solid #0D151D"  
-        Text = "#868A8E"
+        Text = "#A4A8AC"
 	Pad = "2 2 10 10"
 }
