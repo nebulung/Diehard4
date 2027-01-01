@@ -1,0 +1,4 @@
+/* DieHard4 is always dark, so light mode starts from dark too. */
+
+@import url("resource:///org/gnome/Adapta/styles/defaults-dark.css");
+@import url("../gtk-4.0/libadwaita.css");

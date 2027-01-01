@@ -1,0 +1,103 @@
+/* DieHard4's colours for libadwaita apps. Widget shapes stay libadwaita's
+   own, apart from the window buttons.
+
+   Linux Mint's libadwaita loads this by itself through the libadwaita-*
+   and libadapta-* folders. Elsewhere, link or copy this file to
+   ~/.config/gtk-4.0/gtk.css. It must stay self-contained: relative
+   imports break once it is linked there. */
+
+@define-color accent_bg_color #9f440d;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #e66619;
+@define-color destructive_bg_color #b64436;
+@define-color destructive_fg_color #ffffff;
+@define-color destructive_color #e5705f;
+@define-color success_bg_color #33693f;
+@define-color success_fg_color #ffffff;
+@define-color success_color #6fae7a;
+@define-color warning_bg_color #d9a441;
+@define-color warning_fg_color #0d151d;
+@define-color warning_color #d9a441;
+@define-color error_bg_color #b64436;
+@define-color error_fg_color #ffffff;
+@define-color error_color #e5705f;
+
+@define-color window_bg_color #0d151d;
+@define-color window_fg_color #a4a8ac;
+@define-color view_bg_color #0d151d;
+@define-color view_fg_color #a4a8ac;
+@define-color headerbar_bg_color #0d151d;
+@define-color headerbar_fg_color #a4a8ac;
+@define-color headerbar_border_color #a4a8ac;
+@define-color headerbar_backdrop_color #0d151d;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.9);
+@define-color sidebar_bg_color #0b131b;
+@define-color sidebar_fg_color #a4a8ac;
+@define-color sidebar_backdrop_color #0b131b;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color sidebar_border_color rgba(0, 0, 0, 0.36);
+@define-color secondary_sidebar_bg_color #0c141c;
+@define-color secondary_sidebar_fg_color #a4a8ac;
+@define-color secondary_sidebar_backdrop_color #0c141c;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color secondary_sidebar_border_color rgba(0, 0, 0, 0.36);
+@define-color card_bg_color #1a2733;
+@define-color card_fg_color #a4a8ac;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+@define-color dialog_bg_color #0d151d;
+@define-color dialog_fg_color #a4a8ac;
+@define-color popover_bg_color #0d151d;
+@define-color popover_fg_color #a4a8ac;
+@define-color popover_shade_color rgba(0, 0, 0, 0.25);
+@define-color thumbnail_bg_color #1a2733;
+@define-color thumbnail_fg_color #a4a8ac;
+@define-color shade_color rgba(0, 0, 0, 0.25);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* libadwaita 1.6 and later work these out from the system's accent colour
+   and light or dark mode, so they are set directly. Older GTK (before
+   4.16) skips them with a warning. */
+:root {
+  --accent-bg-color: #9f440d;
+  --accent-fg-color: #ffffff;
+  --accent-color: #e66619;
+  --destructive-color: #e5705f;
+  --success-color: #6fae7a;
+  --warning-color: #d9a441;
+  --error-color: #e5705f;
+  --active-toggle-bg-color: #9f440d;
+  --active-toggle-fg-color: #ffffff;
+  --overview-bg-color: #0b131b;
+  --overview-fg-color: #a4a8ac;
+}
+
+/* Window buttons: control-navy boxes 1px apart, orange under the pointer,
+   like the rest of the theme. */
+windowcontrols {
+  border-spacing: 1px;
+}
+
+windowcontrols > button {
+  min-width: 22px;
+  min-height: 18px;
+  padding: 0;
+  border-radius: 4px;
+  color: #a4a8ac;
+  background-color: #1a2733;
+}
+
+windowcontrols > button > image,
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  -gtk-icon-size: 12px;
+}
+
+windowcontrols > button:hover,
+windowcontrols > button:active {
+  color: #ffffff;
+  background-color: #9f440d;
+}

@@ -8,7 +8,7 @@ static char * shade_prelight_xpm[] = {
 "#	c #16181C",
 "$	c #9D430D",
 "%	c #271D1A",
-"&	c #ABADB0",
+"&	c #FFFFFF",
 "*	c #492816",
 "=	c #95410E",
 "             ",

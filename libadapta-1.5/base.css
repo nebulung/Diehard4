@@ -1,0 +1,5 @@
+/* Read by Linux Mint's libadapta. The widgets are the library's own; the
+   colours come from defaults-dark.css and defaults-light.css. There is no
+   base-hc.css on purpose: high contrast mode gets the stock style. */
+
+@import url("resource:///org/gnome/Adapta/styles/base.css");

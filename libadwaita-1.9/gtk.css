@@ -1,0 +1,5 @@
+/* Read by Linux Mint's libadwaita 1.9: the library's own sheet, then
+   DieHard4's colours over it. */
+
+@import url("resource:///org/gnome/Adwaita/styles/gtk.css");
+@import url("../gtk-4.0/libadwaita.css");

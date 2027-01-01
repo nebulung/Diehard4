@@ -2,7 +2,7 @@
 static char * stick_inactive_xpm[] = {
 "13 13 2 1",
 " 	c #0D151D",
-".	c #ABADB0",
+".	c #A4A8AC",
 "             ",
 "             ",
 "             ",

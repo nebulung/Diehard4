@@ -6,22 +6,22 @@ window.inactive.label.text.font: shadow=n
 menu.items.font: shadow=n
 menu.title.text.font: shadow=n
 osd.label.text.font: shadow=n
-menu.title.text.color:#868A8E
+menu.title.text.color:#A4A8AC
 menu.title.text.justify: center
 menu.separator.padding.width: 3
-menu.separator.color:#131F2A
+menu.separator.color:#1A2733
 menu.border.color: #0D151D
 menu.border.width: 1
 
 !! menu items
 menu.items.bg: flat solid 
 menu.items.bg.color:#0D151D
-menu.items.text.color:#868A8E
+menu.items.text.color:#A4A8AC
 menu.items.justify: left
-menu.items.disabled.text.color: #13202B
+menu.items.disabled.text.color: #59636D
 menu.items.active.bg: flat solid
 menu.items.active.bg.color:#9F440D
-menu.items.active.text.color:#abadb0
+menu.items.active.text.color:#FFFFFF
 
 window.handle.width: 2
 window.active.grip.bg: Flat Solid
@@ -46,37 +46,39 @@ window.inactive.title.bg.shadow: 0
 !! window text
 window.label.text.justify: left
 window.active.label.bg: parentrelative
-window.active.label.text.color:#868A8E
+window.active.label.text.color:#A4A8AC
 window.inactive.label.bg: parentrelative
-window.inactive.label.text.color: #545C64
+window.inactive.label.text.color: #7E8488
 
 window.active.title.separator.color: #0D151D
 
 !! window buttons
 window.active.button.*.bg: flat solid
-window.active.button.*.bg.color: #111B25
+window.active.button.*.bg.color: #1A2733
 window.active.button.*.pressed.bg.color: #9F440D
-window.active.button.*.pressed.image.color: #ABADB0
-window.active.button.*.image.color: #5E6E7D
+window.active.button.*.pressed.image.color: #FFFFFF
+window.active.button.*.image.color: #A4A8AC
 
 window.active.button.*.hover.bg: flat solid
 window.active.button.*.hover.bg.color: #9F440D
-window.active.button.*.hover.image.color: #ABADB0
+window.active.button.*.hover.image.color: #FFFFFF
 
-window.active.button.disabled.image.color: #5E6E7D
-window.active.button.disabled.bg.color: #111B25
+window.active.button.*.disabled.image.color: #59636D
+window.active.button.*.disabled.bg.color: #1A2733
 
 
 window.inactive.button.*.bg: flat solid
-window.inactive.button.*.bg.color: #111B25
-window.inactive.button.pressed.image.color: #ABADB0
-window.inactive.button.*.image.color: #5E6E7D
+window.inactive.button.*.bg.color: #1A2733
+window.inactive.button.*.pressed.bg.color: #9F440D
+window.inactive.button.*.pressed.image.color: #FFFFFF
+window.inactive.button.*.image.color: #A4A8AC
 
+window.inactive.button.*.hover.bg: flat solid
 window.inactive.button.*.hover.bg.color: #9F440D
-window.inactive.button.*.hover.image.color: #ABADB0
+window.inactive.button.*.hover.image.color: #FFFFFF
 
-window.inactive.button.disabled.image.color: #3C3B37
-window.inactive.button.disabled.bg.color: #5C5B53
+window.inactive.button.*.disabled.image.color: #59636D
+window.inactive.button.*.disabled.bg.color: #1A2733
 !! misc settings
 border.color: #0D151D
 border.width: 3
@@ -91,7 +93,7 @@ osd.border.color:  #0D151D
 
 osd.bg: flat solid
 osd.bg.color: #0D151D
-osd.label.text.color: #868A8E
+osd.label.text.color: #A4A8AC
 osd.hilight.bg: flat solid
 osd.hilight.bg.color: #9F440D
 
