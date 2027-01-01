@@ -1,0 +1,4 @@
+/* The library's dark colours, then DieHard4's over them. */
+
+@import url("resource:///org/gnome/Adapta/styles/defaults-dark.css");
+@import url("../gtk-4.0/libadwaita.css");

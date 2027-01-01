@@ -1,0 +1,5 @@
+/* Read by Linux Mint's libadwaita. The widgets are the library's own; the
+   colours come from defaults-dark.css and defaults-light.css. There is no
+   base-hc.css on purpose: high contrast mode gets the stock style. */
+
+@import url("resource:///org/gnome/Adwaita/styles/base.css");

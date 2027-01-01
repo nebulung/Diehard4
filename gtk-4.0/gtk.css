@@ -2,8 +2,8 @@
 
    The GTK 3 sheet ported to GTK 4's node names. Window frames are not
    here: Cinnamon draws those from the GTK 3 theme. libadwaita apps ignore
-   system themes; they pick this file up only if it is linked into
-   ~/.config/gtk-4.0/. */
+   system themes: see libadwaita.css for those. gtk-dark.css imports this
+   file for systems that prefer dark. */
 
 @define-color theme_bg_color #0d151d;
 @define-color theme_fg_color #a4a8ac;
@@ -14,10 +14,17 @@
 @define-color entry_border_color #111c26;
 @define-color entry_focus_color #2c5680;
 @define-color insensitive_fg_color #59636d;
+@define-color sidebar_bg_color #0b131b;
 
-/* libadwaita's named colours, so its apps follow the palette when this
-   sheet is loaded for them. */
-@define-color accent_color #9f440d;
+/* Link text: a brighter orange, since the accent is only 2.9:1 on navy.
+   This is 5.5:1 there and 4.5:1 on the button navy. */
+@define-color link_color #e66619;
+@define-color error_color #e5705f;
+@define-color warning_color #d9a441;
+@define-color success_color #6fae7a;
+
+/* libadwaita's names for the same palette, which some GTK 4 apps use. */
+@define-color accent_color #e66619;
 @define-color accent_bg_color #9f440d;
 @define-color accent_fg_color #ffffff;
 @define-color window_bg_color #0d151d;
@@ -33,7 +40,6 @@
 @define-color popover_fg_color #a4a8ac;
 @define-color dialog_bg_color #0d151d;
 @define-color dialog_fg_color #a4a8ac;
-@define-color sidebar_bg_color #0d151d;
 @define-color sidebar_fg_color #a4a8ac;
 
 window,
@@ -545,8 +551,602 @@ infobar.error > revealer > box {
 
 link,
 link:visited,
-link:hover {
-  color: @theme_selected_bg_color;
+link:hover,
+button.link,
+button.link:hover,
+button.link:active,
+button.link:checked {
+  color: @link_color;
+  text-decoration: underline;
+}
+
+button.link,
+button.link:hover,
+button.link:active,
+button.link:checked {
+  background-color: transparent;
+}
+
+/* On an orange row, links take the row's text colour. */
+*:selected link,
+*:selected button.link {
+  color: @theme_selected_fg_color;
+}
+
+/* ------------------------------------------------------------------
+   The less common widgets. A named theme replaces GTK's default style
+   completely, so anything without a rule here would be drawn bare.
+   ------------------------------------------------------------------ */
+
+.view,
+iconview,
+gridview,
+flowbox {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+}
+
+gridview > child,
+flowbox > flowboxchild {
+  padding: 4px;
+  border-radius: 4px;
+}
+
+gridview > child:hover {
+  background-color: @control_bg_color;
+}
+
+gridview > child:selected,
+flowbox > flowboxchild:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+rubberband {
+  background-color: alpha(@theme_selected_bg_color, 0.25);
+  border: 1px solid @theme_selected_bg_color;
+}
+
+/* Lists, tables and trees. */
+listview > row,
+list > row {
+  padding: 2px;
+}
+
+listview.separators > row:not(:last-child),
+list.separators > row:not(:last-child) {
+  border-bottom: 1px solid @control_bg_color;
+}
+
+columnview > listview > row {
+  padding: 0;
+}
+
+columnview > listview > row > cell {
+  padding: 4px 8px;
+}
+
+columnview.data-table > listview > row > cell {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+columnview sort-indicator,
+treeview > header sort-indicator {
+  min-width: 16px;
+  min-height: 16px;
+}
+
+columnview sort-indicator.ascending,
+treeview > header sort-indicator.ascending {
+  -gtk-icon-source: -gtk-icontheme("pan-up-symbolic");
+}
+
+columnview sort-indicator.descending,
+treeview > header sort-indicator.descending {
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+treeexpander {
+  border-spacing: 4px;
+}
+
+.rich-list > row {
+  min-height: 32px;
+  padding: 8px 12px;
+}
+
+.boxed-list {
+  border: 1px solid @control_bg_color;
+  border-radius: 4px;
+}
+
+/* Expanders: a triangle that turns down when open. */
+expander,
+treeview.view.expander {
+  min-width: 16px;
+  min-height: 16px;
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+}
+
+expander:dir(rtl),
+treeview.view.expander:dir(rtl) {
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
+}
+
+expander:checked,
+treeview.view.expander:checked {
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+expander-widget > box > title {
+  border-radius: 4px;
+}
+
+expander-widget > box > title:hover > expander {
+  color: @link_color;
+}
+
+/* Sidebars: a shade darker than the window. */
+.sidebar,
+.navigation-sidebar,
+stacksidebar,
+placessidebar,
+stacksidebar list,
+placessidebar list {
+  background-color: @sidebar_bg_color;
+}
+
+.navigation-sidebar {
+  padding: 4px 0;
+}
+
+.navigation-sidebar > row,
+stacksidebar row {
+  min-height: 24px;
+  padding: 0 8px;
+}
+
+/* Menus: menu bars, submenu arrows, check marks and shortcuts. */
+popover > contents {
+  padding: 4px;
+}
+
+menubar {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+}
+
+menubar > item {
+  min-height: 16px;
+  padding: 4px 8px;
+}
+
+menubar > item:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+menubar > item:disabled,
+popover modelbutton:disabled {
+  color: @insensitive_fg_color;
+}
+
+modelbutton arrow {
+  min-width: 16px;
+  min-height: 16px;
+}
+
+modelbutton arrow.left {
+  -gtk-icon-source: -gtk-icontheme("go-previous-symbolic");
+}
+
+modelbutton arrow.right {
+  -gtk-icon-source: -gtk-icontheme("go-next-symbolic");
+}
+
+popover.menu accelerator {
+  margin-left: 24px;
+  opacity: 0.75;
+}
+
+popover.menu separator {
+  margin: 4px 0;
+  background-color: @control_bg_color;
+}
+
+popover.menu label.title {
+  padding: 4px 8px;
+  font-weight: bold;
+}
+
+menubutton > button > box,
+dropdown > button > box {
+  border-spacing: 6px;
+}
+
+menubutton arrow {
+  min-width: 16px;
+  min-height: 16px;
+}
+
+menubutton arrow.none {
+  -gtk-icon-source: -gtk-icontheme("open-menu-symbolic");
+}
+
+menubutton arrow.down {
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+menubutton arrow.up {
+  -gtk-icon-source: -gtk-icontheme("pan-up-symbolic");
+}
+
+menubutton arrow.left {
+  -gtk-icon-source: -gtk-icontheme("pan-start-symbolic");
+}
+
+menubutton arrow.right {
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+}
+
+/* Text fields: icons, hints, progress and states. */
+entry > image.left {
+  margin-right: 6px;
+}
+
+entry > image.right {
+  margin-left: 6px;
+}
+
+entry > text > placeholder {
+  opacity: 0.75;
+}
+
+entry > progress > trough {
+  min-height: 2px;
+  background-color: transparent;
+}
+
+entry > progress > trough > progress {
+  min-height: 2px;
+}
+
+entry.flat {
+  min-height: 0;
+  padding: 2px;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+entry.error,
+label.error,
+.error > text {
+  color: @error_color;
+}
+
+entry.error,
+entry.error:focus-within {
+  border-color: @error_color;
+}
+
+entry.warning,
+label.warning {
+  color: @warning_color;
+}
+
+entry.warning,
+entry.warning:focus-within {
+  border-color: @warning_color;
+}
+
+label.success {
+  color: @success_color;
+}
+
+spinbutton.vertical > text {
+  padding: 4px;
+}
+
+/* Calendar. */
+calendar {
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+}
+
+calendar > header {
+  padding: 4px;
+  font-weight: bold;
+}
+
+calendar > header > button {
+  background-color: transparent;
+}
+
+calendar > header > button:hover {
+  background-color: @theme_selected_bg_color;
+}
+
+calendar > grid > label.day-number {
+  padding: 4px;
+  border-radius: 4px;
+}
+
+calendar > grid > label.day-name,
+calendar > grid > label.week-number,
+calendar > grid > label.day-number.other-month {
+  color: @insensitive_fg_color;
+}
+
+calendar > grid > label.today {
+  box-shadow: inset 0 -2px @theme_selected_bg_color;
+}
+
+calendar > grid > label.day-number:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+/* Spinner: GTK hides one that is not spinning. */
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+spinner {
+  opacity: 0;
+  background: none;
+  -gtk-icon-source: -gtk-icontheme("process-working-symbolic");
+}
+
+spinner:checked {
+  opacity: 1;
+  animation: spin 1s linear infinite;
+}
+
+/* Bars. */
+statusbar {
+  padding: 4px 8px;
+}
+
+actionbar > revealer > box {
+  padding: 4px;
+  border-spacing: 4px;
+  background-color: @theme_bg_color;
+}
+
+actionbar > revealer > box > box.start,
+actionbar > revealer > box > box.end {
+  border-spacing: 4px;
+}
+
+searchbar > revealer > box {
+  padding: 4px;
+  border-spacing: 4px;
+}
+
+infobar > revealer > box {
+  padding: 8px;
+  border-spacing: 8px;
+}
+
+/* The divider between panes has to show, or it can't be found. */
+paned > separator {
+  min-width: 1px;
+  min-height: 1px;
+  background-color: @control_bg_color;
+}
+
+paned > separator.wide {
+  min-width: 5px;
+  min-height: 5px;
+}
+
+paned > separator:hover {
+  background-color: @theme_selected_bg_color;
+}
+
+/* Scrolled areas, scales and level bars. */
+scrolledwindow > junction {
+  background-color: @theme_bg_color;
+}
+
+scale > marks {
+  color: @insensitive_fg_color;
+}
+
+scale > marks indicator {
+  min-width: 1px;
+  min-height: 4px;
+  background-color: @insensitive_fg_color;
+}
+
+levelbar block {
+  min-width: 32px;
+  min-height: 4px;
+}
+
+levelbar block.empty {
+  background-color: @control_bg_color;
+}
+
+levelbar.discrete.horizontal block {
+  margin: 0 1px;
+}
+
+/* Check boxes and radio buttons. */
+checkbutton {
+  border-spacing: 0;
+}
+
+check:indeterminate,
+radio:indeterminate {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+  -gtk-icon-source: -gtk-icontheme("list-remove-symbolic");
+}
+
+check:disabled,
+radio:disabled {
+  opacity: 0.5;
+}
+
+/* On an orange row, an orange box would vanish. */
+*:selected check:checked,
+*:selected radio:checked {
+  background-color: @control_bg_color;
+}
+
+/* Overlay controls, such as those on top of a video. */
+.osd {
+  color: @theme_fg_color;
+  background-color: alpha(@theme_bg_color, 0.9);
+  border: none;
+}
+
+video controls {
+  margin: 8px;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+/* Colour chooser swatches. */
+colorswatch > overlay {
+  border: 1px solid @control_bg_color;
+}
+
+colorswatch.light > overlay {
+  color: #000000;
+}
+
+colorswatch.dark > overlay {
+  color: #ffffff;
+}
+
+colorswatch.activatable:hover > overlay {
+  border-color: @theme_selected_bg_color;
+}
+
+colorswatch#add-color-button > overlay {
+  color: @theme_fg_color;
+  background-color: @control_bg_color;
+}
+
+/* Shortcut keys. */
+shortcut {
+  border-spacing: 6px;
+}
+
+shortcut > .keycap {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 2px 6px;
+  background-color: @control_bg_color;
+  border-radius: 4px;
+}
+
+/* Emoji picker. */
+emoji-completion-row > box {
+  padding: 2px 8px;
+  border-spacing: 8px;
+}
+
+popover.emoji-picker emoji {
+  min-width: 3em;
+  min-height: 3em;
+  border-radius: 4px;
+}
+
+popover.emoji-picker emoji:hover,
+popover.emoji-picker emoji:focus,
+emoji-completion-row:hover,
+emoji-completion-row:focus {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+/* Dialogs. */
+window.dialog.message box.dialog-vbox.vertical {
+  border-spacing: 8px;
+}
+
+window.aboutdialog image.large-icons {
+  -gtk-icon-size: 128px;
+}
+
+window.assistant .sidebar {
+  padding: 4px;
+}
+
+window.assistant .sidebar > label {
+  padding: 4px 8px;
+}
+
+window.assistant .sidebar > label.highlight {
+  background-color: @control_bg_color;
+  border-radius: 4px;
+}
+
+/* Text styles that apps ask for by name. */
+.dim-label,
+.dimmed {
+  opacity: 0.75;
+}
+
+.large-title {
+  font-weight: 300;
+  font-size: 240%;
+}
+
+.title-1 {
+  font-weight: 800;
+  font-size: 200%;
+}
+
+.title-2 {
+  font-weight: 800;
+  font-size: 150%;
+}
+
+.title-3 {
+  font-weight: 700;
+  font-size: 150%;
+}
+
+.title-4 {
+  font-weight: 700;
+  font-size: 130%;
+}
+
+.heading {
+  font-weight: 700;
+}
+
+.caption-heading {
+  font-weight: 700;
+  font-size: 90%;
+}
+
+.caption {
+  font-size: 90%;
+}
+
+.monospace {
+  font-family: monospace;
+}
+
+.large-icons {
+  -gtk-icon-size: 32px;
+}
+
+.normal-icons {
+  -gtk-icon-size: 16px;
+}
+
+/* Where a dragged item would land. */
+:not(window):drop(active) {
+  box-shadow: inset 0 0 0 1px @theme_selected_bg_color;
 }
 
 /* Keyboard focus: a 1px orange outline inside the control. */
