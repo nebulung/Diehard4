@@ -3,7 +3,7 @@
 # take the colour of what they surround, so none show, except on text
 # fields, which are edged in entry_border.
 
-gtk-color-scheme = "bg_color:#0d151d\nfg_color:#a4a8ac\nbase_color:#0d151d\ntext_color:#a4a8ac\nselected_bg_color:#9f440d\nselected_fg_color:#ffffff\ntooltip_bg_color:#0d151d\ntooltip_fg_color:#a4a8ac\ncontrol_color:#1a2733\nentry_color:#0c1118\nentry_border_color:#111c26\nentry_focus_color:#2c5680\ndisabled_color:#59636d"
+gtk-color-scheme = "bg_color:#0d151d\nfg_color:#a4a8ac\nbase_color:#0d151d\ntext_color:#a4a8ac\nselected_bg_color:#9f440d\nselected_fg_color:#ffffff\ntooltip_bg_color:#0d151d\ntooltip_fg_color:#a4a8ac\ncontrol_color:#1a2733\nentry_color:#0c1118\nentry_border_color:#111c26\nentry_focus_color:#2c5680\ndisabled_color:#59636d\nlink_color:#e66619"
 
 gtk-icon-sizes = "gtk-button=16,16:gtk-small-toolbar=16,16:gtk-large-toolbar=16,16:gtk-menu=16,16"
 gtk-button-images = 0
@@ -16,8 +16,8 @@ style "default" {
 
   GtkWidget::focus-line-width = 1
   GtkWidget::focus-padding = 0
-  GtkWidget::link-color = @selected_bg_color
-  GtkWidget::visited-link-color = @selected_bg_color
+  GtkWidget::link-color = @link_color
+  GtkWidget::visited-link-color = @link_color
 
   GtkButton::child-displacement-x = 0
   GtkButton::child-displacement-y = 0

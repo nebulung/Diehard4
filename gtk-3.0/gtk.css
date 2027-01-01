@@ -18,8 +18,8 @@
 * {
   background-clip: padding-box;
   -GtkWidget-focus-line-width: 1;
-  -GtkWidget-link-color: #9f440d;
-  -GtkWidget-visited-link-color: #9f440d;
+  -GtkWidget-link-color: #e66619;
+  -GtkWidget-visited-link-color: #e66619;
   -GtkScrollbar-has-backward-stepper: false;
   -GtkScrollbar-has-forward-stepper: false;
   -GtkRange-slider-width: 10;
@@ -295,5 +295,5 @@ GtkSwitch.slider {
 
 *:link,
 *:visited {
-  color: #9f440d;
+  color: #e66619;
 }

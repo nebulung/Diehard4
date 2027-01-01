@@ -11,6 +11,13 @@
 @define-color theme_accent_hover #9f440d;
 @define-color theme_accent_pressed #9f440d;
 
+/* Link text: a brighter orange, since the accent is only 2.9:1 on navy.
+   This is 5.5:1 there and 4.5:1 on the button navy. */
+@define-color link_color #e66619;
+@define-color error_color #e5705f;
+@define-color warning_color #d9a441;
+@define-color success_color #6fae7a;
+
 /* The one lighter navy, for control shapes that would otherwise vanish
    into the window: buttons, entries, checkboxes, switch, scrollbar. */
 @define-color control_bg_color #1a2733;
@@ -644,13 +651,239 @@ textview text selection {
 }
 
 link,
-*:link {
-  color: #9f440d;
+*:link,
+*:visited,
+link:hover,
+*:link:hover,
+button.link,
+button.link:hover {
+  color: @link_color;
 }
 
-link:hover,
-*:link:hover {
-  color: #9f440d;
+button.link,
+button.link:hover,
+button.link:active {
+  background-color: transparent;
+}
+
+/* On an orange row, links take the row's text colour. */
+*:selected *:link,
+*:selected button.link {
+  color: @theme_selected_fg_color;
+}
+
+/* ------------------------------------------------------------------
+   The less common widgets. A named theme replaces GTK's default style
+   completely, so anything without a rule here would be drawn bare.
+   ------------------------------------------------------------------ */
+
+.view,
+iconview {
+  color: @theme_text_color;
+  background-color: @theme_base_color;
+}
+
+iconview:selected,
+.view:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+rubberband,
+.rubberband {
+  background-color: alpha(@theme_selected_bg_color, 0.25);
+  border: 1px solid @theme_selected_bg_color;
+}
+
+flowbox flowboxchild {
+  padding: 4px;
+  border-radius: 4px;
+}
+
+/* Expanders: a triangle that turns down when open. */
+expander arrow,
+treeview.view.expander {
+  min-width: 16px;
+  min-height: 16px;
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+}
+
+expander arrow:dir(rtl),
+treeview.view.expander:dir(rtl) {
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
+}
+
+expander arrow:checked,
+treeview.view.expander:checked {
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+expander arrow:hover {
+  color: @link_color;
+}
+
+/* Calendar. Its parts are all drawn on one node, told apart by class. */
+calendar {
+  padding: 2px;
+  color: @theme_fg_color;
+  background-color: @theme_bg_color;
+  border: none;
+}
+
+calendar:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+  border-radius: 4px;
+}
+
+calendar.header {
+  color: @theme_fg_color;
+  border: none;
+}
+
+calendar.button {
+  color: @theme_fg_color;
+  background-color: transparent;
+}
+
+calendar.button:hover {
+  color: @link_color;
+}
+
+calendar.highlight,
+calendar:indeterminate {
+  color: @insensitive_fg_color;
+}
+
+/* Spinner: hidden unless it is spinning. */
+@keyframes spin {
+  to {
+    -gtk-icon-transform: rotate(1turn);
+  }
+}
+
+spinner {
+  opacity: 0;
+  background: none;
+  -gtk-icon-source: -gtk-icontheme("process-working-symbolic");
+}
+
+spinner:checked {
+  opacity: 1;
+  animation: spin 1s linear infinite;
+}
+
+/* Bars. */
+statusbar {
+  padding: 4px 8px;
+  color: @theme_fg_color;
+}
+
+actionbar > revealer > box {
+  padding: 4px;
+  background-color: @theme_bg_color;
+}
+
+searchbar > revealer > box {
+  padding: 4px;
+}
+
+/* Stack sidebars match the file manager's: darker than the window. */
+stacksidebar list,
+.sidebar list {
+  background-color: @sidebar_bg_color;
+}
+
+stacksidebar row {
+  min-height: 24px;
+  padding: 0 8px;
+}
+
+/* The divider between panes has to show, or it can't be found. */
+paned > separator {
+  min-width: 1px;
+  min-height: 1px;
+  background-color: @control_bg_color;
+}
+
+/* Entry states. */
+entry.error,
+label.error {
+  color: @error_color;
+}
+
+entry.error,
+entry.error:focus {
+  border-color: @error_color;
+}
+
+entry.warning,
+label.warning {
+  color: @warning_color;
+}
+
+entry.warning,
+entry.warning:focus {
+  border-color: @warning_color;
+}
+
+label.success {
+  color: @success_color;
+}
+
+/* On an orange row, an orange box would vanish. */
+*:selected check:checked,
+*:selected radio:checked,
+check:checked:selected,
+radio:checked:selected {
+  background-color: @control_bg_color;
+}
+
+/* Overlay controls, such as those on top of a video. */
+.osd {
+  color: @theme_fg_color;
+  background-color: alpha(@theme_bg_color, 0.9);
+  border: none;
+}
+
+progressbar.osd {
+  min-height: 3px;
+  background-color: transparent;
+}
+
+/* Colour chooser swatches. */
+colorswatch overlay {
+  border: 1px solid @control_bg_color;
+}
+
+colorswatch.light overlay {
+  color: #000000;
+}
+
+colorswatch.dark overlay {
+  color: #ffffff;
+}
+
+colorswatch overlay:hover {
+  border-color: @theme_selected_bg_color;
+}
+
+colorswatch#add-color-button overlay {
+  color: @theme_fg_color;
+  background-color: @control_bg_color;
+}
+
+/* Shortcut keys. */
+.keycap {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 2px 6px;
+  background-color: @control_bg_color;
+  border-radius: 4px;
+}
+
+.dim-label {
+  opacity: 0.75;
 }
 
 /* ------------------------------------------------------------------
