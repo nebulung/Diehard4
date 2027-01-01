@@ -806,6 +806,11 @@ paned > separator {
   background-color: @control_bg_color;
 }
 
+/* Nemo's sidebar is set apart by colour alone. */
+.nemo-window paned > separator {
+  background-color: transparent;
+}
+
 /* Entry states. */
 entry.error,
 label.error {
