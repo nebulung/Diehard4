@@ -229,11 +229,11 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .cinnamon-link {
-  color: #9f440d;
+  color: #e66619;
   text-decoration: underline;
 }
 .cinnamon-link:hover {
-  color: #9f440d;
+  color: #e66619;
 }
 
 #Tooltip {
@@ -594,7 +594,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 0 1px;
 }
 .system-status-icon.warning {
-  color: #9f440d;
+  color: #e66619;
 }
 .system-status-icon.error {
   color: #FC4138;
@@ -790,7 +790,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin-bottom: 0.2em;
 }
 .calendar-event-button .calendar-event-time-present:all-day {
-  color: #9f440d;
+  color: #e66619;
 }
 .calendar-event-button .calendar-event-time-future {
   color: #a4a8ac;
@@ -813,7 +813,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 .calendar-event-button .calendar-event-countdown:imminent {
   font-weight: bold;
-  color: #9f440d;
+  color: #e66619;
 }
 .calendar-event-button .calendar-event-countdown:current {
   font-weight: bold;
@@ -1323,7 +1323,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .mount-password-reask {
-  color: #9f440d;
+  color: #e66619;
 }
 
 .show-processes-dialog,
@@ -2777,8 +2777,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .end-session-dialog .dialog-list .dialog-list-title {
-      color: #9f440d;
-      background-color: tranparentize(#9f440d, 0.9);
+      color: #e66619;
+      background-color: rgba(159, 68, 13, 0.1);
       padding: 9px;
       border-radius: 4px;
       margin: 4px 0;
@@ -3342,3 +3342,338 @@ StScrollBar StButton#hhandle {
 .menu-right .appmenu-sidebar {
   border-radius: 4px 0 0 4px;
 }
+
+/* ==================================================================
+   Cinnamon 6.8: the built-in screensaver, hover click, autorun and
+   running-processes dialogs, and the grouped window list's scroll
+   buttons. Class names follow Mint-Y (mint-themes 2.4.9); the look is
+   DieHard4's.
+   ================================================================== */
+
+/* Check boxes in newer dialogs: the same as .check-box. */
+.check-box-2 CinnamonGenericContainer {
+  spacing: .2em;
+  min-height: 30px;
+  padding-top: 2px;
+}
+
+.check-box-2 StBoxLayout { spacing: .5em; }
+.check-box-2 StLabel { font-weight: normal; }
+
+.check-box-2 StBin {
+  width: 16px;
+  height: 16px;
+  background-image: url("dark-assets/checkbox/checkbox-unchecked.svg");
+}
+
+.check-box-2:focus StBin { background-image: url("dark-assets/checkbox/checkbox-unchecked-focused.svg"); }
+.check-box-2:checked StBin { background-image: url("dark-assets/checkbox/checkbox-checked.svg"); }
+.check-box-2:focus:checked StBin { background-image: url("dark-assets/checkbox/checkbox-checked-focused.svg"); }
+
+/* Scroll buttons, shown when the window list runs out of room */
+.grouped-window-list-scrollbox-button {
+  transition-duration: 100ms;
+  border-radius: 4px;
+  color: rgba(164, 168, 172, 0.8);
+}
+
+.grouped-window-list-scrollbox-button:hover,
+.grouped-window-list-scrollbox-button:active {
+  color: #ffffff;
+  background-color: #9f440d;
+}
+
+.grouped-window-list-scrollbox-button-icon {
+  icon-size: 1.091em;
+  color: inherit;
+}
+
+.grouped-window-list-scrollbox-scrollview.vfade {
+  -st-vfade-offset: 68px;
+  -st-hfade-offset: 0;
+}
+
+.grouped-window-list-scrollbox-scrollview.hfade {
+  -st-hfade-offset: 68px;
+  -st-vfade-offset: 0;
+}
+
+/* Autorun (a disc or drive was inserted) and running processes */
+.autorun-dialog { min-width: 30em; }
+
+.autorun-dialog .dialog-content-box {
+  margin-top: 4px;
+  margin-bottom: 12px;
+  spacing: 12px;
+  max-width: 28em;
+}
+
+.autorun-dialog .dialog-content-box .autorun-dialog-heading {
+  font-weight: 800;
+  font-size: 1.364em;
+  text-align: center;
+}
+
+.autorun-dialog .dialog-content-box .autorun-dialog-subheading {
+  font-weight: 700;
+  font-size: 1.182em;
+  text-align: center;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box,
+.processes-dialog .dialog-content-box .dialog-list .dialog-list-box {
+  spacing: 0;
+  border-radius: 4px;
+  background-color: #0b131b;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item,
+.processes-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item {
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item:hover,
+.autorun-dialog .dialog-content-box .dialog-list .dialog-list-box .dialog-list-item:focus {
+  color: #ffffff;
+  background-color: #9f440d;
+}
+
+/* Hover click: the small window that picks the next click */
+.hover-click-dialog {
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.hover-click-dialog .dialog-content-box {
+  margin: 0;
+  spacing: 0;
+}
+
+.hover-click-header { height: 20px; }
+
+.hover-click-box,
+.hover-click-actions,
+.hover-click-button-box {
+  spacing: 4px;
+}
+
+.hover-click-button,
+.hover-click-lock-button {
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  color: #a4a8ac;
+  background-color: transparent;
+}
+
+.hover-click-button:hover,
+.hover-click-button:focus,
+.hover-click-lock-button:hover,
+.hover-click-lock-button:focus {
+  color: #ffffff;
+  background-color: #1a2733;
+}
+
+.hover-click-button:active,
+.hover-click-button:checked,
+.hover-click-button:checked:hover,
+.hover-click-lock-button:active,
+.hover-click-lock-button:checked {
+  color: #ffffff;
+  background-color: #9f440d;
+}
+
+.hover-click-button:insensitive,
+.hover-click-lock-button:insensitive {
+  color: rgba(164, 168, 172, 0.45);
+}
+
+.hover-click-button-label { text-align: center; }
+.hover-click-separator { background-color: #1a2733; }
+
+.hover-click-box.vertical .hover-click-separator {
+  height: 1px;
+  margin: 4px 0;
+}
+
+.hover-click-box.horizontal .hover-click-separator {
+  width: 1px;
+  margin: 0 4px;
+}
+
+/* The screensaver and lock screen. It sits on the wallpaper, so the text
+   is white, and anything in a box gets see-through navy. */
+.screen-shield {
+  color: #ffffff;
+  background-color: black;
+}
+
+.screen-shield .screen-shield-background { background-color: black; }
+
+.screen-shield .icon-button {
+  min-height: 16px;
+  padding: 12px;
+  margin-left: 4px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 4px;
+  color: #ffffff;
+  background-color: rgba(26, 39, 51, 0.85);
+}
+
+.screen-shield .icon-button StIcon { icon-size: 16px; }
+
+.screen-shield .icon-button:hover,
+.screen-shield .icon-button:focus,
+.screen-shield .icon-button:active {
+  background-color: #9f440d;
+}
+
+.screen-shield .prompt-dialog {
+  width: 34em;
+  padding: 0;
+  spacing: 24px;
+  border: none;
+  background-color: transparent;
+}
+
+.screen-shield .prompt-dialog .user-widget-label {
+  margin-bottom: .75em;
+  font-weight: 400;
+  font-size: 1.818em;
+  color: #ffffff;
+}
+
+.screen-shield .prompt-dialog .user-icon {
+  icon-size: 128px;
+  border: 2px solid #9f440d;
+}
+
+.screen-shield .prompt-dialog .user-icon StIcon { padding: 30px; }
+
+.screen-shield .prompt-dialog-password-entry,
+.screen-shield .prompt-dialog-password-entry:hover {
+  caret-color: #ffffff;
+  color: #ffffff;
+  border: 1px solid #1a2733;
+  background-color: rgba(12, 17, 24, 0.85);
+}
+
+.screen-shield .prompt-dialog-password-entry:focus {
+  color: #ffffff;
+  border: 1px solid #2c5680;
+  background-color: rgba(12, 17, 24, 0.85);
+}
+
+.screen-shield .prompt-dialog-password-entry StLabel.hint-text { color: rgba(255, 255, 255, 0.6); }
+.screen-shield .prompt-dialog-password-entry StIcon.peek-password { color: #ffffff; }
+
+.screen-shield .prompt-dialog-error-label {
+  padding: 4px 12px;
+  font-size: 1em;
+  border-radius: 4px;
+  color: #e5705f;
+  background-color: rgba(13, 21, 29, 0.85);
+}
+
+.screen-shield .clock-widget {
+  padding: 8px;
+  spacing: 8px;
+}
+
+.screen-shield .clock-widget .clock-time-label {
+  font-size: 6.546em;
+  color: #ffffff;
+}
+
+.screen-shield .clock-widget .clock-date-label {
+  font-weight: 800;
+  font-size: 1.818em;
+  color: #ffffff;
+}
+
+.screen-shield .clock-widget .clock-message-label {
+  margin-top: 4px;
+  font-size: 14pt;
+  color: #d0d4d7;
+}
+
+.screen-shield .clock-widget .clock-message-author {
+  font-size: 12pt;
+  text-align: center;
+  color: #a4a8ac;
+}
+
+.screen-shield .albumart-widget {
+  min-width: 400px;
+  padding: 12px;
+  spacing: 12px;
+  border: none;
+  border-radius: 4px;
+  color: #ffffff;
+  background-color: rgba(13, 21, 29, 0.85);
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box {
+  spacing: 4px;
+  max-width: 300px;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-title {
+  font-weight: bold;
+  font-size: 1.364em;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-artist {
+  font-weight: 700;
+  font-size: 1.182em;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-album {
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-controls {
+  spacing: 4px;
+  padding-top: 8px;
+}
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-controls .icon-button { padding: 8px; }
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box { spacing: 8px; }
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box .albumart-volume-icon { icon-size: 16px; }
+
+.screen-shield .albumart-widget .albumart-track-info-box .albumart-volume-box .albumart-volume-slider {
+  height: 20px;
+  min-width: 280px;
+  -slider-height: 4px;
+  -slider-background-color: #1a2733;
+  -slider-border-color: transparent;
+  -slider-active-background-color: #9f440d;
+  -slider-active-border-color: transparent;
+  -slider-border-width: 0;
+  -slider-handle-radius: 6px;
+}
+
+.screen-shield .info-panel {
+  padding: 8px;
+  spacing: 12px;
+}
+
+.screen-shield .info-panel .notification-widget { spacing: 4px; }
+
+.screen-shield .info-panel .notification-widget .notification-widget-label {
+  font-size: 12pt;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.screen-shield .info-panel .notification-widget .notification-widget-icon,
+.screen-shield .info-panel .power-widget-icon {
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.screen-shield .info-panel .power-widget-icon-critical { color: #e5705f; }
