@@ -45,6 +45,21 @@
    instead of inheriting from its button or row (grey text on orange). */
 * {
   background-clip: padding-box;
+  /* Keyboard focus. GTK 3 draws this only on the focused widget, and only
+     once the keyboard is in use. */
+  outline: 1px solid @link_color;
+  outline-offset: -1px;
+  -gtk-outline-radius: 4px;
+}
+
+/* On orange, a white outline. */
+*:selected,
+button:hover,
+button:active,
+button:checked,
+button.suggested-action,
+button.destructive-action {
+  outline-color: @theme_selected_fg_color;
 }
 
 window,
@@ -553,6 +568,14 @@ levelbar block.filled {
   border-radius: 4px;
 }
 
+levelbar.horizontal block {
+  min-height: 4px;
+}
+
+levelbar.vertical block {
+  min-width: 4px;
+}
+
 scale slider {
   min-width: 12px;
   min-height: 12px;
@@ -570,6 +593,10 @@ radio {
   color: @theme_fg_color;
   background-color: @control_bg_color;
   border: none;
+}
+
+radio {
+  border-radius: 50%;
 }
 
 check:checked,
@@ -687,6 +714,13 @@ iconview:selected,
 .view:selected {
   color: @theme_selected_fg_color;
   background-color: @theme_selected_bg_color;
+}
+
+/* Boxes inside tree cells carry the view class too, and would take its
+   background. */
+check.view:not(:checked):not(:indeterminate),
+radio.view:not(:checked):not(:indeterminate) {
+  background-color: @control_bg_color;
 }
 
 rubberband,

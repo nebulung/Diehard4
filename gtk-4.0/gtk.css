@@ -586,6 +586,21 @@ flowbox {
   background-color: @theme_bg_color;
 }
 
+/* The .view rule above is as specific as the general *:selected one and
+   comes later, so selection is set again. */
+treeview.view:selected,
+iconview:selected {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+
+/* Boxes inside tree cells carry the view class too, and would take its
+   background. */
+check.view:not(:checked):not(:indeterminate),
+radio.view:not(:checked):not(:indeterminate) {
+  background-color: @control_bg_color;
+}
+
 gridview > child,
 flowbox > flowboxchild {
   padding: 4px;
